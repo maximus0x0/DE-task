@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: fct_trips
+    description: "Fact table containing all valid, enriched taxi trips for 2023."
+    columns:
+      - name: trip_id
+        description: "Surrogate key for each trip."
+        data_tests:
+          - unique
+          - not_null
+      - name: pickup_datetime
+        data_tests:
+          - not_null
+      - name: dropoff_datetime
+        data_tests:
+          - not_null
+      - name: fare_amount
+        data_tests:
+          - not_null
+      - name: total_amount
+        data_tests:
+          - not_null
+      - name: trip_duration_minutes
+        description: "Trip duration in minutes, expected between 1 and 180."
+        data_tests:
+          - not_null
+          - in_range:
+              min_value: 1
+              max_value: 180
+
+  - name: dim_zones
+    description: "Dimension table for NYC TLC taxi zones."
+    columns:
+      - name: location_id
+        description: "Unique zone identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: borough
+        data_tests:
+          - not_null
+      - name: zone_name
+        data_tests:
+          - not_null
+
+  - name: agg_daily_revenue
+    description: "Daily revenue aggregation: total trips, fares, tips, and tip rate."
+    columns:
+      - name: trip_date
+        description: "Calendar date."
+        data_tests:
+          - unique
+          - not_null
+      - name: total_trips
+        data_tests:
+          - not_null
+      - name: total_fare
+        data_tests:
+          - not_null
+
+  - name: agg_zone_performance
+    description: >
+      Monthly zone-level performance metrics with revenue rank (within each month)
+      and a high-volume flag for zones exceeding 10,000 trips/month.
+    columns:
+      - name: trip_month
+        data_tests:
+          - not_null
+      - name: pickup_location_id
+        data_tests:
+          - not_null
+      - name: revenue_rank
+        data_tests:
+          - not_null

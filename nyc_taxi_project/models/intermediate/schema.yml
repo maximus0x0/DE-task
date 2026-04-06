@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_trips_enriched
+    description: >
+      Trips joined with zone names for pickup and dropoff, with invalid records
+      filtered out (zero distance, zero fare, zero passengers, unreasonable duration).
+    columns:
+      - name: trip_id
+        data_tests:
+          - not_null
+      - name: pickup_zone
+        description: "Zone name for the pickup location."
+      - name: dropoff_zone
+        description: "Zone name for the dropoff location."
+      - name: trip_duration_minutes
+        data_tests:
+          - not_null

@@ -1,0 +1,7 @@
+nyc_taxi_project:
+  outputs:
+    dev:
+      type: duckdb
+      path: /absolute/path/to/nyc_taxi.duckdb  # update to your local path
+      threads: 4
+  target: dev

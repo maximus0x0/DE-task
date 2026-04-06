@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_yellow_trips
+    description: "Cleaned and renamed yellow taxi trip records with snake_case columns and computed trip duration."
+    columns:
+      - name: trip_id
+        description: "Surrogate key generated from pickup/dropoff datetime, locations, and fare."
+        data_tests:
+          - not_null
+      - name: vendor_id
+        data_tests:
+          - not_null
+      - name: pickup_datetime
+        data_tests:
+          - not_null
+      - name: dropoff_datetime
+        data_tests:
+          - not_null
+      - name: pickup_location_id
+        data_tests:
+          - not_null
+      - name: dropoff_location_id
+        data_tests:
+          - not_null
+      - name: trip_duration_minutes
+        description: "Computed difference in minutes between pickup and dropoff."
+
+  - name: stg_taxi_zones
+    description: "Taxi zone lookup with standardised column names."
+    columns:
+      - name: location_id
+        description: "TLC zone identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: borough
+        data_tests:
+          - not_null
+      - name: zone_name
+        data_tests:
+          - not_null

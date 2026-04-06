@@ -1,0 +1,8 @@
+duckdb
+polars
+dbt-core
+dbt-duckdb
+pandas
+numpy
+apache-airflow==2.10.4
+

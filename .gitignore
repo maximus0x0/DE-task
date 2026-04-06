@@ -1,0 +1,51 @@
+# Data files (large parquet + DuckDB)
+data/
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# dbt
+nyc_taxi_project/target/
+nyc_taxi_project/dbt_packages/
+nyc_taxi_project/logs/
+nyc_taxi_project/package-lock.yml
+
+# Airflow
+airflow-logs/
+*.pid
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Credentials / secrets
+.env
+*.pem
+*.key
+credentials.json
+
+# Ruff cache
+.ruff_cache/
+
+# Claude Code
+.claude/
+
+# Docs (personal notes, not submission docs)
+docs/

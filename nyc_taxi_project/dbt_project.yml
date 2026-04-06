@@ -1,0 +1,35 @@
+name: 'nyc_taxi_project'
+version: '1.0.0'
+
+profile: 'nyc_taxi_project'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  nyc_taxi_project:
+    taxi_zone_lookup:
+      +column_types:
+        LocationID: integer
+        Borough: varchar
+        Zone: varchar
+        service_zone: varchar
+
+models:
+  nyc_taxi_project:
+    staging:
+      +materialized: view
+      stg_yellow_trips:
+        +materialized: table
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
